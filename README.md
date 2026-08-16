@@ -74,3 +74,13 @@
 
 # └── screenshots/
 
+\## Example curl -i output
+
+
+
+```text
+
+PASTE THE ACTUAL OUTPUT FROM:
+
+curl.exe -i http://127.0.0.1:8000/tasks/1
+
