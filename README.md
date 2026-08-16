@@ -1,186 +1,76 @@
-# FlyRank W3 A2 — CRUD API with SQLite
+# \# FlyRank W3 A3 — Containerized Task CRUD API
 
-A simple FastAPI task CRUD API backed by SQLite.
+# 
 
-## What this assignment demonstrates
+# A simple FastAPI CRUD API backed by PostgreSQL and run with Docker Compose.
 
-- The same CRUD endpoints as the in-memory API
-- SQLite persistence
-- Automatic database and table creation
-- Three seed tasks on the first run only
-- Parameterized SQL queries
-- Correct `200`, `201`, `204`, `400`, and `404` responses
+# 
 
-## Tech stack
+# \## What this assignment demonstrates
 
-- Python 3.10+
-- FastAPI
-- SQLite (`sqlite3` from Python's standard library)
-- Uvicorn
+# 
 
-SQLite was chosen because it is lightweight, requires no separate database server, and stores the database in one file.
+# \- FastAPI CRUD API
 
-## Project structure
+# \- PostgreSQL persistence
 
-```text
-.
-├── main.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-└── tasks.db              # created automatically; not committed
-```
+# \- PostgreSQL running in Docker
 
-## Setup
+# \- Persistent Docker volume
 
-Create and activate a virtual environment if desired:
+# \- `.env` configuration
 
-```bash
-python -m venv .venv
-```
+# \- PostgreSQL repository layer
 
-Windows:
+# \- Parameterized SQL queries
 
-```bash
-.venv\Scripts\activate
-```
+# \- Docker Compose for the API and database
 
-Install dependencies:
+# \- Data persistence across container restarts
 
-```bash
-pip install -r requirements.txt
-```
+# 
 
-## Run
+# \## Tech stack
 
-```bash
-uvicorn main:app --reload
-```
+# 
 
-The API will be available at:
+# \- Python 3.12
 
-```text
-http://127.0.0.1:8000
-```
+# \- FastAPI
 
-FastAPI's interactive docs are available at:
+# \- PostgreSQL
 
-```text
-http://127.0.0.1:8000/docs
-```
+# \- psycopg
 
-## Endpoints
+# \- Docker
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/tasks` | Get all tasks |
-| GET | `/tasks/{id}` | Get one task |
-| POST | `/tasks` | Create a task |
-| PUT | `/tasks/{id}` | Update a task |
-| DELETE | `/tasks/{id}` | Delete a task |
+# \- Docker Compose
 
-## Example requests
+# 
 
-Get all tasks:
+# \## Project structure
 
-```bash
-curl http://127.0.0.1:8000/tasks
-```
+# 
 
-Get one task:
+# ```text
 
-```bash
-curl http://127.0.0.1:8000/tasks/1
-```
+# .
 
-Create a task:
+# ├── main.py
 
-```bash
-curl -X POST http://127.0.0.1:8000/tasks ^
-  -H "Content-Type: application/json" ^
-  -d "{\"title\":\"Finish FlyRank assignment\"}"
-```
+# ├── repository.py
 
-Update a task:
+# ├── requirements.txt
 
-```bash
-curl -X PUT http://127.0.0.1:8000/tasks/1 ^
-  -H "Content-Type: application/json" ^
-  -d "{\"title\":\"Finish FlyRank assignment\",\"done\":true}"
-```
+# ├── Dockerfile
 
-Delete a task:
+# ├── docker-compose.yml
 
-```bash
-curl -X DELETE http://127.0.0.1:8000/tasks/1
-```
+# ├── .env.example
 
-## Database
+# ├── .gitignore
 
-The database file is:
+# ├── README.md
 
-```text
-tasks.db
-```
+# └── screenshots/
 
-It is created automatically in the project directory when the application starts.
-
-The table is:
-
-```sql
-CREATE TABLE tasks (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT NOT NULL,
-    done BOOLEAN NOT NULL DEFAULT 0
-);
-```
-
-Three example tasks are inserted only when the table is empty. Restarting the server does not duplicate them.
-
-## Example SQL used in Stage 4
-
-List all tasks:
-
-```sql
-SELECT * FROM tasks;
-```
-
-Completed tasks:
-
-```sql
-SELECT * FROM tasks WHERE done = 1;
-```
-
-Count tasks:
-
-```sql
-SELECT COUNT(*) FROM tasks;
-```
-
-## Persistence check
-
-1. Start the server.
-2. Create a task with `POST /tasks`.
-3. Stop the server.
-4. Start it again.
-5. Run `GET /tasks`.
-6. The task is still present because it is stored in `tasks.db`.
-
-## DB Browser for SQLite screenshot
-
-Open `tasks.db` in DB Browser for SQLite and take a screenshot showing the `tasks` table and its rows. Add that screenshot to the repository as requested by the assignment.
-
-## Git stage commits
-
-Use one commit per assignment stage:
-
-```text
-Stage 0: create SQLite database
-Stage 1: database read endpoints
-Stage 2: insert into database
-Stage 3: update and delete with SQL
-Stage 4: explored SQLite
-Stage 5: database documentation
-```
-
-The optional AI rematch and extra endpoints are intentionally not included because they are not required for the core assignment.
